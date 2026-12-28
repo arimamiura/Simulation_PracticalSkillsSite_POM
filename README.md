@@ -62,8 +62,10 @@ git remote -v
 
 # 5. 依存を入れる
 npm install
-npx playwright install chromium
 ```
+
+> **PCに Google Chrome を入れておいてください。** テストは、PCに入っている Chrome で動きます（設定済み）。
+> `npx playwright install` は不要です。codegen を使うときは `npx playwright codegen --channel=chrome` と打ちます。
 
 > **`git fetch origin` では本家の更新は届きません。** `origin` が指しているのは自分のforkです。
 > 本家の修正を取り込むときは、必ず `upstream` のほうを使ってください。

@@ -9,9 +9,13 @@ export default defineConfig({
     baseURL: process.env.BASE_URL || 'https://ssi-bookshelf-practice.web.app',
     headless: true,
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    // 動画（video）は付属の ffmpeg が必要になるので使わない
   },
   projects: [
-    { name: 'chromium', use: { browserName: 'chromium' } },
+    {
+      name: 'chromium',
+      // PCに入っている Google Chrome で動かす（npx playwright install は不要）
+      use: { browserName: 'chromium', channel: 'chrome' },
+    },
   ],
 });
