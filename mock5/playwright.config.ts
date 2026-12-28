@@ -12,5 +12,11 @@ export default defineConfig({
     headless: true,
     screenshot: 'only-on-failure',
   },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  projects: [
+    {
+      name: 'chromium',
+      // PCに入っている Google Chrome で動かす（npx playwright install は不要）
+      use: { browserName: 'chromium', channel: 'chrome' },
+    },
+  ],
 });
